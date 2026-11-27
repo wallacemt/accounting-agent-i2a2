@@ -23,11 +23,16 @@ def main() -> None:
     parser.add_argument("operacao", nargs="?", default=OPERACAO_A, help="Operação contábil em texto livre.")
     args = parser.parse_args()
 
-    if not config.OPENAI_API_KEY:
-        print("Erro: defina OPENAI_API_KEY no .env antes de rodar o agente.", file=sys.stderr)
+    if not config.OPENROUTER_API_KEY:
+        print("Erro: defina OPENROUTER_API_KEY no .env antes de rodar o agente.", file=sys.stderr)
         sys.exit(1)
 
-    llm = ChatOpenAI(model=config.MODEL_NAME, api_key=config.OPENAI_API_KEY, temperature=0)
+    llm = ChatOpenAI(
+        model=config.MODEL_NAME,
+        api_key=config.OPENROUTER_API_KEY,
+        base_url=config.OPENROUTER_BASE_URL,
+        temperature=0,
+    )
     agent = AccountingAgent(llm, max_iterations=config.MAX_ITERATIONS)
 
     resultado = agent.run(args.operacao)

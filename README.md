@@ -48,7 +48,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 
 cp .env.example .env
-# edite .env e preencha OPENAI_API_KEY
+# edite .env e preencha OPENROUTER_API_KEY (crie uma gratuitamente em https://openrouter.ai/keys)
 ```
 
 Rodar a operação obrigatória (padrão, se nenhum argumento for passado):
@@ -79,9 +79,16 @@ a LLM.
 
 | Variável | Descrição | Padrão |
 |---|---|---|
-| `OPENAI_API_KEY` | Chave de API da OpenAI (obrigatória, nunca commitada) | — |
-| `MODEL_NAME` | Modelo usado pelo agente | `gpt-4o-mini` |
+| `OPENROUTER_API_KEY` | Chave de API do [OpenRouter](https://openrouter.ai/keys) (obrigatória, nunca commitada) | — |
+| `OPENROUTER_BASE_URL` | Endpoint da API, compatível com o formato OpenAI | `https://openrouter.ai/api/v1` |
+| `MODEL_NAME` | Modelo usado pelo agente — use um com sufixo `:free` para não gastar créditos | `meta-llama/llama-3.3-70b-instruct:free` |
 | `MAX_ITERATIONS` | Limite de iterações do agent loop | `6` |
+
+O agente usa `langchain-openai` apontado para o endpoint do OpenRouter, que é compatível com a API da
+OpenAI — por isso qualquer modelo listado em [openrouter.ai/models](https://openrouter.ai/models)
+funciona trocando apenas `MODEL_NAME`. Modelos gratuitos têm limites de taxa mais baixos; se o agente
+atingir o limite de iterações por causa de rate limit, tente novamente em alguns segundos ou troque de
+modelo.
 
 ## Licença
 
