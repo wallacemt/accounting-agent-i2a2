@@ -81,7 +81,7 @@ a LLM.
 |---|---|---|
 | `OPENROUTER_API_KEY` | Chave de API do [OpenRouter](https://openrouter.ai/keys) (obrigatória, nunca commitada) | — |
 | `OPENROUTER_BASE_URL` | Endpoint da API, compatível com o formato OpenAI | `https://openrouter.ai/api/v1` |
-| `MODEL_NAME` | Modelo usado pelo agente — use um com sufixo `:free` para não gastar créditos | `meta-llama/llama-3.3-70b-instruct:free` |
+| `MODEL_NAME` | Modelo usado pelo agente — use um com sufixo `:free` para não gastar créditos | `nvidia/nemotron-3-ultra-550b-a55b:free` |
 | `MAX_ITERATIONS` | Limite de iterações do agent loop | `6` |
 
 O agente usa `langchain-openai` apontado para o endpoint do OpenRouter, que é compatível com a API da
